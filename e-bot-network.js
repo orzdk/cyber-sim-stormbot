@@ -22,7 +22,6 @@ export function readJson(req) {
   });
 }
 
-// Throw from a route handler to send a non-200 response.
 export class HttpError extends Error {
   constructor(status, message) {
     super(message);
@@ -30,10 +29,6 @@ export class HttpError extends Error {
   }
 }
 
-// Tiny route dispatcher. Routes are keyed `"METHOD /path"`. Each handler
-// signature is `async (req, body) => responseBody`. Handlers return their
-// JSON response body for a 200; throw `new HttpError(status, msg)` to send
-// a non-200; throw anything else for a generic 400.
 export function serve(port, routes) {
   const server = http.createServer(async (req, res) => {
     const key = `${req.method} ${req.url}`;

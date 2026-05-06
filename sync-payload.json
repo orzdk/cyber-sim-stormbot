@@ -1,0 +1,224 @@
+{
+  "apiVersion": "v1alpha1",
+  "event": "state_sync",
+  "requestId": "00000000-0000-4000-8000-000000000001",
+  "matchId": "SAMPLE123",
+  "sequence": 12,
+  "status": "acting",
+  "playerId": "player2",
+  "botId": "community.sample-bot",
+  "deadlineMs": 3000,
+  "prompt": "Player 2 may play cards, sell once, call a Legend, or start attacking.",
+  "waitReason": null,
+  "turn": {
+    "number": 1,
+    "round": 1,
+    "step": "play",
+    "stage": "player_turn"
+  },
+  "pending": null,
+  "snapshot": {
+    "game": {
+      "stage": "player_turn",
+      "turnStep": "play",
+      "activePlayerId": "player2",
+      "turnNumber": 1,
+      "roundNumber": 1,
+      "callLegendCost": 2
+    },
+    "players": {
+      "player1": {
+        "id": "player1",
+        "label": "Player 1",
+        "handCount": 6,
+        "deckCount": 21,
+        "streetCred": 0,
+        "hand": [
+          {
+            "id": "player1:hand:hidden:0",
+            "ownerId": "player1",
+            "zone": "hand",
+            "faceDown": true,
+            "label": "Card 1",
+            "actions": []
+          }
+        ],
+        "field": [],
+        "legends": [
+          {
+            "id": "player1:legend:hidden:0",
+            "ownerId": "player1",
+            "zone": "legend",
+            "faceDown": true,
+            "label": "Legend 1",
+            "actions": []
+          }
+        ]
+      },
+      "player2": {
+        "id": "player2",
+        "label": "Player 2",
+        "handCount": 1,
+        "deckCount": 20,
+        "streetCred": 4,
+        "hand": [
+          {
+            "id": "4603e8b3-3b0f-4084-a89d-01fc8880ca1c",
+            "ownerId": "player2",
+            "zone": "hand",
+            "faceDown": false,
+            "cardId": "corpo_security",
+            "name": "Corpo Security",
+            "type": "Unit",
+            "color": "Green",
+            "cost": 2,
+            "power": 2,
+            "exhausted": false,
+            "actions": [
+              {
+                "label": "PLAY",
+                "type": "play_card",
+                "payload": {
+                  "cardId": "4603e8b3-3b0f-4084-a89d-01fc8880ca1c"
+                }
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "id": "cd42b155-6ecd-4a4f-8f19-0dd0f3aefe0f",
+            "ownerId": "player2",
+            "zone": "field",
+            "faceDown": false,
+            "cardId": "ruthless_lowlife",
+            "name": "Ruthless Lowlife",
+            "type": "Unit",
+            "power": 1,
+            "exhausted": false,
+            "actions": [
+              {
+                "label": "GIG ATTACK",
+                "type": "attack_player",
+                "payload": {
+                  "cardId": "cd42b155-6ecd-4a4f-8f19-0dd0f3aefe0f"
+                }
+              }
+            ]
+          }
+        ],
+        "eddies": [
+          {
+            "id": "221b6d18-b7bc-4ab6-b239-c51d6b787b2f",
+            "ownerId": "player2",
+            "zone": "eddies",
+            "faceDown": true,
+            "label": "Eddie 1",
+            "exhausted": false,
+            "actions": []
+          },
+          {
+            "id": "1423045f-c27d-479c-8bd9-3deeda59ac58",
+            "ownerId": "player2",
+            "zone": "eddies",
+            "faceDown": true,
+            "label": "Eddie 2",
+            "exhausted": false,
+            "actions": []
+          }
+        ],
+        "legends": [
+          {
+            "id": "d8ea3984-7ab7-4a9a-96cb-5fdb15749859",
+            "ownerId": "player2",
+            "zone": "legend",
+            "faceDown": true,
+            "label": "Legend 1",
+            "exhausted": false,
+            "actions": [
+              {
+                "label": "CALL",
+                "type": "call_legend",
+                "payload": {
+                  "cardId": "d8ea3984-7ab7-4a9a-96cb-5fdb15749859"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "controls": {
+      "primaryActions": [
+        {
+          "label": "END TURN",
+          "type": "end_turn",
+          "payload": {}
+        }
+      ],
+      "pending": null
+    },
+    "log": [],
+    "history": []
+  },
+  "legalActions": [
+    {
+      "actionId": "act_001",
+      "source": "primary",
+      "label": "END TURN",
+      "type": "end_turn",
+      "payload": {}
+    },
+    {
+      "actionId": "act_002",
+      "source": "card",
+      "label": "PLAY",
+      "type": "play_card",
+      "payload": {
+        "cardId": "4603e8b3-3b0f-4084-a89d-01fc8880ca1c",
+        "paymentCardIds": [
+          "221b6d18-b7bc-4ab6-b239-c51d6b787b2f",
+          "1423045f-c27d-479c-8bd9-3deeda59ac58"
+        ]
+      },
+      "sourceCardId": "4603e8b3-3b0f-4084-a89d-01fc8880ca1c",
+      "sourceCardName": "Corpo Security",
+      "sourceZone": "hand"
+    },
+    {
+      "actionId": "act_003",
+      "source": "card",
+      "label": "GIG ATTACK",
+      "type": "attack_player",
+      "payload": {
+        "cardId": "cd42b155-6ecd-4a4f-8f19-0dd0f3aefe0f"
+      },
+      "sourceCardId": "cd42b155-6ecd-4a4f-8f19-0dd0f3aefe0f",
+      "sourceCardName": "Ruthless Lowlife",
+      "sourceZone": "field"
+    },
+    {
+      "actionId": "act_004",
+      "source": "card",
+      "label": "CALL",
+      "type": "call_legend",
+      "payload": {
+        "cardId": "d8ea3984-7ab7-4a9a-96cb-5fdb15749859",
+        "paymentCardIds": [
+          "221b6d18-b7bc-4ab6-b239-c51d6b787b2f",
+          "1423045f-c27d-479c-8bd9-3deeda59ac58"
+        ]
+      },
+      "sourceCardId": "d8ea3984-7ab7-4a9a-96cb-5fdb15749859",
+      "sourceCardName": "Legend 1",
+      "sourceZone": "legend"
+    }
+  ],
+  "possibleActions": "same array as legalActions",
+  "metadata": {
+    "rulesVersion": "current-server-version",
+    "roomMode": "solo",
+    "turnNumber": 1,
+    "turnStep": "play"
+  }
+}
